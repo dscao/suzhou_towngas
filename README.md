@@ -14,6 +14,8 @@
 
 历史账单、用气量、表数、违约金和余额抵扣会作为传感器属性提供。
 
+![效果图](images/6.jpg)
+
 ## 认证方式
 
 本集成完全使用苏州港华燃气微信公众号 H5 接口，不再使用桌面网页版令牌。参考了 https://github.com/palafin02back/hztowngas 的实现。
@@ -98,6 +100,8 @@ lastRecordDate, currRecordDate, feetype, state
 ### 历史账单图表
 
 使用 ApexCharts Card (HASC 中安装) 和持久化合并后的 `bill_history.bills` 数据，可显示用气量柱状图、费用折线图以及可左右拖动的刷选缩略轴：
+
+![历史账单图表](images/1.jpg)
 
 ```yaml
 type: custom:apexcharts-card
@@ -325,6 +329,8 @@ section_mode: false
 
 安装 HACS 前端卡片 **Flex Table Card** 后，可以直接将持久化合并后的 `bill_history.bills` 展开为可排序、可固定表头并在卡片内部滚动的账单表格：
 
+![历史账单表格](images/2.jpg)
+
 ```yaml
 type: custom:flex-table-card
 title: 历史燃气账单
@@ -357,6 +363,8 @@ columns:
 ### 每日用气图表
 
 “每日用气量”从 `/gasConsumption/queryNbuserRecordreport` 读取 NB 远传表日抄表记录。集成首次读取最近 90 天，之后每 6 小时更新一次，并按日期合并到持久化历史中，最多保留最近 365 天。实体属性 `historyDailyUsage` 只输出最近 90 天，供图表卡片使用：
+
+![每日用气图表](images/3.jpg)
 
 ```yaml
 type: custom:apexcharts-card
@@ -420,6 +428,8 @@ hours_12: false
 ### 每日用气表格（Flex Table Card）
 
 安装 Flex Table Card 后，可以直接把 `daily_gas_usage` 实体的 `historyDailyUsage` 属性展开为最近 90 天的每日用气表格，并按日期倒序显示：
+
+![每日用气表格](images/4.jpg)
 
 ```yaml
 type: custom:flex-table-card

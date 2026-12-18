@@ -13,6 +13,15 @@
       "bill_history": {
         "default": "mdi:history"
       },
+      "gas_meter_reading": {
+        "default": "mdi:meter-gas"
+      },
+      "current_gas_price": {
+        "default": "mdi:currency-cny"
+      },
+      "daily_gas_usage": {
+        "default": "mdi:chart-bar"
+      },
       "previous_gas_usage": {
         "default": "mdi:gas-cylinder"
       },
@@ -21,6 +30,18 @@
       },
       "previous_gas_unit_price": {
         "default": "mdi:tag-outline"
+      },
+      "recent_year_gas_usage": {
+        "default": "mdi:gas-cylinder"
+      },
+      "recent_year_gas_cost": {
+        "default": "mdi:cash-multiple"
+      },
+      "current_year_gas_usage": {
+        "default": "mdi:calendar-range"
+      },
+      "current_year_gas_cost": {
+        "default": "mdi:cash-multiple"
       }
     }
   }

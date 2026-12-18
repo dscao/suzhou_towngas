@@ -2,42 +2,78 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect Towngas",
-        "description": "Log in to the portal, then copy both access_token and refresh_token from the browser's local-storage entry named `token`. Both tokens are required.",
+        "title": "Authorize with WeChat",
+        "description": "Scan this QR code with WeChat on your phone and approve access:\n\n{oauth_qr_markdown}\n\nIf the QR code cannot be displayed, use this URL: {oauth_url}\n\nAfter approval, continue to paste the final redirect URL.",
+        "data": {}
+      },
+      "auth": {
+        "title": "Paste the WeChat authorization result",
+        "description": "Paste the complete URL of the final page after approval. The integration extracts the authorization code, exchanges it for tokens, and discovers bound gas accounts.\n\n{oauth_qr_markdown}",
         "data": {
-          "org_code": "Company code",
-          "subs_code": "Account number",
-          "access_token": "Access token",
-          "refresh_token": "Refresh token",
-          "account_name": "Account alias (optional)"
+          "auth_code": "Final redirect URL or authCode"
         },
         "data_description": {
-          "org_code": "The company code defaults to SU0105.",
-          "subs_code": "The gas account number shown in the web portal.",
-          "access_token": "The token works like a login credential. Keep it private.",
-          "refresh_token": "Required. Used to renew the access token automatically when it expires.",
-          "account_name": "Helps distinguish multiple gas accounts in Home Assistant."
+          "auth_code": "Paste the complete URL, or only the authCode/code parameter."
+        }
+      },
+      "select_account": {
+        "title": "Select a gas account",
+        "description": "The following gas accounts are bound to the authorized WeChat user at {organisation}. Select the account to add.",
+        "data": {
+          "subs_id": "Gas account"
+        }
+      },
+      "manual_account": {
+        "title": "Enter account information",
+        "description": "The bound account list could not be read automatically. Enter the H5 account information already bound to this WeChat user.",
+        "data": {
+          "subs_id": "Internal account ID (subsId)",
+          "subs_code": "Gas account number (subsCode)",
+          "account_name": "Account alias (optional)"
         }
       },
       "reauth_confirm": {
-        "title": "Reconnect {name}",
-        "description": "The token for account {account} has expired. Log in again and paste a new token.",
+        "title": "Reauthorize with WeChat",
+        "description": "The refresh token is no longer valid. Scan this QR code with WeChat and approve access again:\n\n{oauth_qr_markdown}\n\nContinue after approval.",
+        "data": {}
+      },
+      "reauth_token": {
+        "title": "Paste the new WeChat authorization result",
+        "description": "Paste the complete final redirect URL or authCode from the new approval:\n\n{oauth_qr_markdown}",
         "data": {
-          "access_token": "New access token",
-          "refresh_token": "Refresh token (required)"
+          "auth_code": "Final redirect URL or authCode"
+        }
+      },
+      "reauth_manual": {
+        "title": "Confirm the reauthorized account",
+        "description": "The original account could not be matched automatically. Confirm its internal account ID and gas account number.",
+        "data": {
+          "subs_id": "Internal account ID (subsId)",
+          "subs_code": "Gas account number (subsCode)"
         }
       }
     },
     "error": {
-      "invalid_auth": "The access token is invalid or expired.",
-      "refresh_token_required": "A refresh token is required.",
-      "cannot_connect": "Unable to connect to the Towngas portal.",
-      "invalid_account": "Company code and account number are required.",
-      "api_error": "The portal returned an error. Try again later."
+      "invalid_auth": "The authorization code is invalid or expired. Scan the QR code again.",
+      "cannot_connect": "Unable to connect to the Towngas WeChat H5 service. Try again later.",
+      "invalid_account": "The gas account was not found, or this WeChat user does not have permission to query it.",
+      "api_error": "The Towngas H5 service returned an unexpected response. Try again later."
     },
     "abort": {
+      "oauth_url_failed": "Unable to obtain the Suzhou Towngas WeChat authorization URL. Try again later.",
       "already_configured": "This gas account is already configured.",
       "reauth_successful": "Reauthentication succeeded."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Towngas options",
+        "data": {
+          "scan_interval": "Data refresh interval (seconds, default 1800)",
+          "token_refresh_interval": "Token keepalive interval (seconds, default 1800)"
+        }
+      }
     }
   },
   "entity": {
@@ -54,6 +90,15 @@
       "bill_history": {
         "name": "Bill history"
       },
+      "gas_meter_reading": {
+        "name": "Gas meter reading"
+      },
+      "current_gas_price": {
+        "name": "Current gas price"
+      },
+      "daily_gas_usage": {
+        "name": "Daily gas usage"
+      },
       "previous_gas_usage": {
         "name": "Previous gas usage"
       },
@@ -62,6 +107,18 @@
       },
       "previous_gas_unit_price": {
         "name": "Previous gas unit price"
+      },
+      "recent_year_gas_usage": {
+        "name": "Gas usage, latest 6 bills"
+      },
+      "recent_year_gas_cost": {
+        "name": "Gas cost, latest 6 bills"
+      },
+      "current_year_gas_usage": {
+        "name": "Gas usage this year"
+      },
+      "current_year_gas_cost": {
+        "name": "Gas cost this year"
       }
     }
   }

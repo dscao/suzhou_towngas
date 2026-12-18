@@ -2,42 +2,78 @@
   "config": {
     "step": {
       "user": {
-        "title": "连接港华燃气",
-        "description": "先登录网上营业厅，再复制浏览器本地存储中名为 `token` 的 access_token 和 refresh_token。两项令牌均为必填，然后填写公司代码和户号。",
+        "title": "微信扫码授权",
+        "description": "请用手机微信扫描二维码并确认授权：\n\n{oauth_qr_markdown}\n\n如果二维码无法显示，可使用授权链接：{oauth_url}\n\n授权完成后请进入下一步，粘贴最终跳转地址。",
+        "data": {}
+      },
+      "auth": {
+        "title": "粘贴微信授权结果",
+        "description": "请把扫码确认后最终页面的完整地址粘贴到下方。集成会自动提取授权码、兑换令牌并查找已绑定户号。\n\n{oauth_qr_markdown}",
         "data": {
-          "org_code": "公司代码",
-          "subs_code": "户号",
-          "access_token": "访问令牌 access_token",
-          "refresh_token": "刷新令牌 refresh_token",
-          "account_name": "账户别名（可选）"
+          "auth_code": "最终跳转地址或 authCode"
         },
         "data_description": {
-          "org_code": "公司代码默认使用 SU0105。",
-          "subs_code": "网上营业厅账户详情页中显示的燃气户号。",
-          "access_token": "令牌等同登录凭证，请勿公开分享。",
-          "refresh_token": "必填。用于 access_token 过期后自动续期。",
-          "account_name": "用于在 Home Assistant 中区分多个燃气户号。"
+          "auth_code": "可以粘贴完整 URL，也可以只粘贴 authCode 或 code 参数。"
+        }
+      },
+      "select_account": {
+        "title": "选择燃气户号",
+        "description": "已找到绑定在“{organisation}”的以下燃气户号，请选择要接入的账户。",
+        "data": {
+          "subs_id": "燃气户号"
+        }
+      },
+      "manual_account": {
+        "title": "填写户号信息",
+        "description": "未能自动读取绑定户号列表，请填写该微信用户已绑定的 H5 户号信息。",
+        "data": {
+          "subs_id": "户号内部 ID（subsId）",
+          "subs_code": "燃气户号（subsCode）",
+          "account_name": "账户别名（可选）"
         }
       },
       "reauth_confirm": {
-        "title": "重新连接 {name}",
-        "description": "户号 {account} 的访问令牌已失效。请重新登录官网并粘贴新的令牌。",
+        "title": "重新扫码授权",
+        "description": "refresh_token 已失效，请使用手机微信重新扫码并确认授权：\n\n{oauth_qr_markdown}\n\n授权完成后请进入下一步。",
+        "data": {}
+      },
+      "reauth_token": {
+        "title": "粘贴新的微信授权结果",
+        "description": "请粘贴重新扫码确认后的最终跳转地址或 authCode：\n\n{oauth_qr_markdown}",
         "data": {
-          "access_token": "新的访问令牌 access_token",
-          "refresh_token": "刷新令牌 refresh_token（必填）"
+          "auth_code": "最终跳转地址或 authCode"
+        }
+      },
+      "reauth_manual": {
+        "title": "确认重新授权的户号",
+        "description": "未能从绑定列表匹配原户号，请确认户号内部 ID 和燃气户号。",
+        "data": {
+          "subs_id": "户号内部 ID（subsId）",
+          "subs_code": "燃气户号（subsCode）"
         }
       }
     },
     "error": {
-      "invalid_auth": "访问令牌无效、已过期，或粘贴的 token 内容不完整。",
-      "refresh_token_required": "必须填写刷新令牌 refresh_token。",
-      "cannot_connect": "无法连接港华燃气网上营业厅。",
-      "invalid_account": "公司代码和户号不能为空。",
-      "api_error": "网上营业厅返回错误，请稍后重试。"
+      "invalid_auth": "授权码无效或已过期，请重新扫码获取新的授权结果。",
+      "cannot_connect": "无法连接港华燃气微信 H5 服务，请稍后重试。",
+      "invalid_account": "户号不存在，或当前微信用户没有该户号的查询权限。",
+      "api_error": "港华燃气 H5 服务返回异常，请稍后重试。"
     },
     "abort": {
+      "oauth_url_failed": "获取苏州港华微信授权地址失败，请稍后重试。",
       "already_configured": "该燃气户号已经配置。",
       "reauth_successful": "重新认证成功。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "港华燃气设置",
+        "data": {
+          "scan_interval": "数据刷新间隔（秒，默认 1800）",
+          "token_refresh_interval": "Token 保活间隔（秒，默认 1800）"
+        }
+      }
     }
   },
   "entity": {
@@ -54,6 +90,15 @@
       "bill_history": {
         "name": "历史账单"
       },
+      "gas_meter_reading": {
+        "name": "燃气表读数"
+      },
+      "current_gas_price": {
+        "name": "当前气价"
+      },
+      "daily_gas_usage": {
+        "name": "每日用气量"
+      },
       "previous_gas_usage": {
         "name": "上期燃气用量"
       },
@@ -62,6 +107,18 @@
       },
       "previous_gas_unit_price": {
         "name": "上期燃气单价"
+      },
+      "recent_year_gas_usage": {
+        "name": "最近一年总燃气用量"
+      },
+      "recent_year_gas_cost": {
+        "name": "最近一年总燃气费用"
+      },
+      "current_year_gas_usage": {
+        "name": "今年总燃气用量"
+      },
+      "current_year_gas_cost": {
+        "name": "今年总燃气费用"
       }
     }
   }

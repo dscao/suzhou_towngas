@@ -1,0 +1,12 @@
+{
+  "domain": "towngas",
+  "name": "港华燃气",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/lovelyelfpop/suzhou_towngas",
+  "iot_class": "cloud_polling",
+  "integration_type": "hub",
+  "requirements": ["qrcode[pil]>=7.4.2"],
+  "version": "0.13.0"
+}

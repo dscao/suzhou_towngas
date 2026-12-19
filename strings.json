@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "选择所属港华燃气公司",
+        "description": "选择您所在的港华燃气分公司，系统将自动生成对应微信公众号的 H5 授权二维码（默认规则为 pe92a8wechat + 去掉下划线的机构代码）。",
+        "data": {
+          "org_code": "所属燃气公司",
+          "client_id": "自定义微信 H5 clientid（留空自动生成）"
+        }
+      },
+      "auth": {
+        "title": "微信扫码授权（{company}）",
+        "description": "使用微信扫描下方二维码完成授权，复制跳转后的最终网址（含 code 或 authCode 参数）粘贴到下方输入框，系统将自动导入您微信下绑定的全部燃气户号。\n\n当前通道：`{client_id}`\n\n{oauth_qr_markdown}",
+        "data": {
+          "auth_code": "回调网址或授权码 (authCode / code)"
+        }
+      },
+      "manual_account": {
+        "title": "手动填写户号信息",
+        "description": "未能自动发现已绑定的燃气户号，请手动输入户号标识。",
+        "data": {
+          "subs_id": "用户内部 ID (subsId)",
+          "subs_code": "燃气户号 (subsCode)",
+          "account_name": "户号备注名（可选）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新扫码授权（{name}）",
+        "description": "微信 H5 授权已失效，请重新扫码并粘贴跳转网址或授权码（同一账号下的所有户号将一起恢复）。\n\n当前通道：`{client_id}`\n\n{oauth_qr_markdown}",
+        "data": {
+          "auth_code": "回调网址或授权码 (authCode / code)"
+        }
+      }
+    },
+    "error": {
+      "invalid_account": "燃气公司或户号信息无效",
+      "invalid_auth": "授权码无效或已过期，请重新扫码",
+      "cannot_connect": "无法连接港华微信 H5 服务，请稍后重试",
+      "api_error": "接口返回异常，请检查所选公司及 clientid 是否正确",
+      "oauth_url_failed": "获取微信授权二维码失败，请确认所选公司的 clientid 有效"
+    },
+    "abort": {
+      "already_configured": "该微信号下绑定的燃气户号均已配置",
+      "oauth_url_failed": "无法获取微信 OAuth 授权地址",
+      "reauth_successful": "重新授权成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "港华燃气管理",
+        "menu_options": {
+          "sync_accounts": "同步微信绑定的全部户号",
+          "edit_account": "修改户号备注名",
+          "remove_account": "移除关联户号",
+          "intervals": "调整轮询与 Token 保活间隔"
+        }
+      },
+      "sync_accounts": {
+        "title": "同步微信绑定户号",
+        "description": "重新拉取当前微信号在港华微营业厅绑定的全部户号，新户号默认使用用气地址作为备注名。",
+        "data": {
+          "overwrite_names": "同时用官网地址覆盖已有户号的备注名"
+        }
+      },
+      "edit_account": {
+        "title": "修改户号备注名",
+        "data": {
+          "subs_code": "选择要修改的户号",
+          "account_name": "新的备注名（留空则显示户号）"
+        }
+      },
+      "remove_account": {
+        "title": "移除关联户号",
+        "description": "移除后将自动清理该户号对应的设备与传感器实体。",
+        "data": {
+          "subs_code": "选择要移除的户号"
+        }
+      },
+      "intervals": {
+        "title": "轮询与保活设置",
+        "data": {
+          "scan_interval": "数据刷新间隔（秒，60-86400）",
+          "token_refresh_interval": "Token 定时保活间隔（秒，300-7140）"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "当前授权已失效，请先完成重新扫码授权",
+      "cannot_connect": "无法连接港华微信 H5 服务，请稍后重试",
+      "api_error": "接口返回异常",
+      "no_bind_accounts": "未查询到已绑定的燃气户号"
+    },
+    "abort": {
+      "cannot_remove_last_account": "至少需要保留一个燃气户号；如需完全移除请直接删除整个集成条目。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "account_balance": { "name": "账户余额" },
+      "arrears": { "name": "欠费金额" },
+      "latest_bill": { "name": "最新账单金额" },
+      "bill_history": { "name": "账单汇总" },
+      "gas_meter_reading": { "name": "表读数" },
+      "current_gas_price": { "name": "当前阶梯气价" },
+      "daily_gas_usage": { "name": "日用气量" },
+      "previous_gas_usage": { "name": "上期用气量" },
+      "previous_gas_cost": { "name": "上期燃气费" },
+      "previous_gas_unit_price": { "name": "上期燃气单价" },
+      "recent_year_gas_usage": { "name": "近一年用气量" },
+      "recent_year_gas_cost": { "name": "近一年燃气费" },
+      "current_year_gas_usage": { "name": "本年用气量" },
+      "current_year_gas_cost": { "name": "本年燃气费" }
+    }
+  }
+}
